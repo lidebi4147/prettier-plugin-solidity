@@ -1,7 +1,7 @@
 import { NonterminalKind } from '@nomicfoundation/slang/kinds/index.js';
 import { TerminalNode } from '@nomicfoundation/slang/cst/index.js';
 import { getNodeMetadata, updateMetadata } from '../slang-utils/metadata.js';
-import { YulColonEqual } from './YulColonEqual.js';
+import { YulColonAndEqual } from './YulColonAndEqual.js';
 
 import type * as ast from '@nomicfoundation/slang/ast';
 import type { AstPath, Doc } from 'prettier';
@@ -14,7 +14,7 @@ export class YulAssignmentOperator implements SlangNode {
 
   loc;
 
-  variant: YulColonEqual | string;
+  variant: YulColonAndEqual | string;
 
   constructor(ast: ast.YulAssignmentOperator, offset: number) {
     let metadata = getNodeMetadata(ast, offset);
@@ -23,7 +23,7 @@ export class YulAssignmentOperator implements SlangNode {
     this.variant =
       ast.variant instanceof TerminalNode
         ? ast.variant.text
-        : new YulColonEqual(ast.variant, offsets[0]);
+        : new YulColonAndEqual(ast.variant, offsets[0]);
 
     metadata = updateMetadata(
       metadata,
