@@ -1,10 +1,8 @@
 import { NonterminalKind } from '@nomicfoundation/slang/kinds/index.js';
-import { util } from 'prettier';
 import addHubNodeFirstComment from './add-hub-node-first-comment.js';
+import addHubNodeLastComment from './add-hub-node-last-comment.js';
 
-import type { HandlerParams } from './types.js';
-
-const { addDanglingComment, addTrailingComment } = util;
+import type { HandlerParams } from './types';
 
 export default function handleBlockComments({
   precedingNode,
@@ -17,14 +15,7 @@ export default function handleBlockComments({
   }
 
   if (precedingNode?.kind === NonterminalKind.Statements) {
-    if (precedingNode.items.length === 0) {
-      addDanglingComment(precedingNode, comment, false);
-    } else {
-      addTrailingComment(
-        precedingNode.items[precedingNode.items.length - 1],
-        comment
-      );
-    }
+    addHubNodeLastComment(precedingNode, comment);
     return true;
   }
 
