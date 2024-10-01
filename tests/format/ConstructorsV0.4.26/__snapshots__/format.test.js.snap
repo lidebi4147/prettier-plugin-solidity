@@ -1,0 +1,26 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Constructors.sol format 1`] = `
+====================================options=====================================
+parsers: ["slang-solidity"]
+printWidth: 80
+                                                                                | printWidth
+=====================================input======================================
+pragma solidity ^0.4.26;
+
+contract Constructors is Ownable, Changeable {
+  function Constructors(variable1) public Changeable(variable1) Ownable() onlyOwner {
+  }
+}
+
+=====================================output=====================================
+pragma solidity ^0.4.26;
+
+contract Constructors is Ownable, Changeable {
+    function Constructors(
+        variable1
+    ) public Changeable(variable1) Ownable() onlyOwner {}
+}
+
+================================================================================
+`;
